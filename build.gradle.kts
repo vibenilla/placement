@@ -12,7 +12,9 @@ group = "rocks.minestom"
 val minestomVersion = "2026.12.08a-26.4"
 val mcVersion = "26.4"
 val date = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy.MM.dd"))
-version = "$date-$mcVersion"
+val releaseSuffix = providers.gradleProperty("releaseSuffix").orElse("").get()
+require(releaseSuffix.matches(Regex("[a-z]*"))) { "Release suffix must contain only lowercase letters" }
+version = "$date$releaseSuffix-$mcVersion"
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
@@ -81,6 +83,7 @@ repositories {
 
 dependencies {
     implementation("net.minestom:minestom:$minestomVersion")
+    compileOnly("org.jspecify:jspecify:1.0.0")
 
     // Unit testing
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
