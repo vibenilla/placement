@@ -53,6 +53,10 @@ public final class Utility {
         return tag != null && tag.contains(block);
     }
 
+    static boolean isWaterSource(Block block) {
+        return block.fluid() && (!block.liquid() || block.compare(Block.WATER) && "0".equals(block.getProperty("level")));
+    }
+
     /**
      * Mirrors vanilla's {@code Block.canSupportRigidBlock}: whether the given face is a full,
      * solid surface (used by rails, pressure plates, etc.). Leaves have a full collision face

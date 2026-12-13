@@ -169,6 +169,40 @@ final class SupportPlacementTest {
     }
 
     @Test
+    void onlyTheFirstIcicleIsAttachedToTheCeiling() {
+        var rule = new PointedDripstonePlacementRule(Block.ICICLE);
+        var position = new BlockVec(0, 0, 0);
+        var above = position.relative(BlockFace.TOP);
+        var ceiling = blocksAt(Map.of(above, Block.PACKED_ICE, position, Block.WATER));
+        var first = rule.blockPlace(placementState(Block.ICICLE, ceiling, position, BlockFace.BOTTOM));
+
+        assertEquals("down", first.getProperty("vertical_direction"));
+        assertEquals("true", first.getProperty("attached"));
+        assertEquals("true", first.getProperty("waterlogged"));
+
+        var extension = blocksAt(Map.of(above, first, position, Block.WATER.withProperty("level", "1")));
+        var second = rule.blockPlace(placementState(Block.ICICLE, extension, position, BlockFace.BOTTOM));
+
+        assertEquals("down", second.getProperty("vertical_direction"));
+        assertEquals("false", second.getProperty("attached"));
+        assertEquals("false", second.getProperty("waterlogged"));
+        assertNull(rule.blockPlace(placementState(Block.ICICLE, blocksAt(Map.of()), position, BlockFace.TOP)));
+    }
+
+    @Test
+    void iceCrystalsFaceAwayFromTheirSupportAndBreakWithoutIt() {
+        var rule = new AmethystClusterPlacementRule(Block.ICE_CRYSTAL);
+        var position = new BlockVec(0, 0, 0);
+        var wall = blocksAt(Map.of(position.relative(BlockFace.WEST), Block.STONE, position, Block.WATER));
+        var crystal = rule.blockPlace(placementState(Block.ICE_CRYSTAL, wall, position, BlockFace.EAST));
+
+        assertEquals("east", crystal.getProperty("facing"));
+        assertEquals("true", crystal.getProperty("waterlogged"));
+        assertEquals(Block.AIR, rule.blockUpdate(new BlockPlacementRule.UpdateState(
+                blocksAt(Map.of()), position, crystal, BlockFace.WEST)));
+    }
+
+    @Test
     void bambooCannotBePlacedInAnyFluid() {
         var rule = new BambooStalkPlacementRule(Block.BAMBOO);
         var position = new BlockVec(0, 0, 0);

@@ -30,12 +30,17 @@ public final class PointedDripstonePlacementRule extends BlockPlacementRule {
         var mergeOpposingTips = !placementState.isPlayerShifting();
         var thickness = this.calculateThickness(blockGetter, placePosition, tipDirection, mergeOpposingTips);
         var replaced = blockGetter.getBlock(placePosition);
-        var waterlogged = replaced.compare(Block.WATER);
-
-        return placementState.block()
+        var placed = placementState.block()
                 .withProperty("vertical_direction", verticalName(tipDirection))
                 .withProperty("thickness", thickness)
-                .withProperty("waterlogged", waterlogged ? "true" : "false");
+                .withProperty("waterlogged", Boolean.toString(Utility.isWaterSource(replaced)));
+
+        if (placed.compare(Block.ICICLE)) {
+            var support = blockGetter.getBlock(placePosition.relative(tipDirection.getOppositeFace()));
+            return placed.withProperty("attached", Boolean.toString(!support.compare(Block.ICICLE)));
+        }
+
+        return placed;
     }
 
     @Override

@@ -23,6 +23,7 @@ public final class Registrations {
                 Block.STRIPPED_BAMBOO_BLOCK,
                 Block.BASALT,
                 Block.POLISHED_BASALT,
+                Block.CALCITE_PILLAR,
                 Block.QUARTZ_PILLAR,
                 Block.PURPUR_PILLAR,
                 Block.BONE_BLOCK,
@@ -373,6 +374,7 @@ public final class Registrations {
                 Block.SMALL_AMETHYST_BUD,
                 Block.MEDIUM_AMETHYST_BUD,
                 Block.LARGE_AMETHYST_BUD,
+                Block.ICE_CRYSTAL,
                 Block.AMETHYST_CLUSTER);
         Utility.registerPlacementRules(EndRodPlacementRule::new, Block.END_ROD);
         Utility.registerPlacementRules(TripWireHookPlacementRule::new, Block.TRIPWIRE_HOOK);
@@ -433,6 +435,7 @@ public final class Registrations {
         Utility.registerPlacementRules(MossyCarpetPlacementRule::new, Block.PALE_MOSS_CARPET);
         Utility.registerPlacementRules(
                 PointedDripstonePlacementRule::new,
+                Block.ICICLE,
                 Block.POINTED_DRIPSTONE,
                 Block.SULFUR_SPIKE);
         Utility.registerPlacementRules(
